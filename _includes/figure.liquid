@@ -71,7 +71,7 @@
       {% elsif site.lazy_loading_images %}
         loading="lazy"
       {% endif %}
-      onerror="this.onerror=null; $('.responsive-img-srcset').remove();"
+      onerror="this.onerror=null;for(var s=this.parentNode.getElementsByTagName('source');s.length;)s[0].remove()"
     >
   </picture>
 

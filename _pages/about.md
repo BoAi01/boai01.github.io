@@ -7,6 +7,7 @@ subtitle:
 profile:
   align: right
   image: isrr-malacca-photo-cropped.png
+  photo: assets/photo/bo-ai.jpg # the smaller copy shown on the page
   image_circular: false # crops the image to make it circular
 
   more_info: >

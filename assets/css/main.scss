@@ -35,3 +35,16 @@ $max-content-width: {{ site.max_width }};
   padding-left: 0; /* Left padding (unchanged or set as needed) */
   padding-right: 0; /* Right padding (unchanged or set as needed) */
 }
+
+// Publication covers (video): keep the space while the still picture loads
+video.cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 16 / 9;
+  background: rgba(128, 128, 128, 0.12);
+}
+.profile figure img {
+  height: auto;
+  background: rgba(128, 128, 128, 0.12);
+}

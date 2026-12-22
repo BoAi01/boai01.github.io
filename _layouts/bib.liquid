@@ -31,11 +31,18 @@
         {% else %}
           {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
           {% if entry.preview contains '.mp4' %}
-              {% comment %} TODO: fix this. It doesn't really work{% endcomment %}
-            <video controls muted loop class="preview z-depth-1 rounded" width="200px">
-                <source src="{{ entry_path }}" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
+            {% assign clip = entry.preview | prepend: '/assets/video/publication_preview/' | relative_url %}
+            <video
+              class="preview cover z-depth-1 rounded"
+              data-src="{{ clip }}"
+              poster="{{ clip | replace: '.mp4', '.jpg' }}"
+              muted
+              loop
+              playsinline
+              preload="none"
+              disablepictureinpicture
+              aria-label="{{ entry.title | strip_html }}: a short silent clip"
+            ></video>
             {% else %}
               {% assign entry_path = entry.preview | prepend: '/assets/img/publication_preview/' %}
               {%
