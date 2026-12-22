@@ -38,6 +38,7 @@ $max-content-width: {{ site.max_width }};
 
 // Publication covers (video): keep the space while the still picture loads
 video.cover {
+  margin: 0 0 1rem;
   display: block;
   width: 100%;
   height: auto;
