@@ -11,7 +11,10 @@
       See https://www.debugbear.com/blog/responsive-images#w-descriptors-and-the-sizes-attribute and
       https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images for info on defining 'sizes' for responsive images
     -->
-    {% if site.imagemagick.enabled %}
+    {% comment %} .webp files (animated covers) have no resized copies: load them directly {% endcomment %}
+    {% assign has_resized = site.imagemagick.enabled %}
+    {% if img_path contains '.webp' %}{% assign has_resized = false %}{% endif %}
+    {% if has_resized %}
       <source
         class="responsive-img-srcset"
         srcset="{% for i in site.imagemagick.widths %}{{ img_path | relative_url }}-{{ i }}.webp {{i}}w,{% endfor %}"
