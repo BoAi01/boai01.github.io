@@ -1,35 +1,38 @@
-// Publication covers: the still picture shows at once; the clip loads when it is near the screen and pauses when it leaves.
+// Publication covers. Every clip first shows its opening frame; then all clips load and play in page order, wherever the reader is.
 (function () {
-  var clips = document.querySelectorAll("video.cover");
+  var clips = [].slice.call(document.querySelectorAll("video.cover"));
   if (!clips.length) return;
-  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function start(v) {
-    if (!v.src) v.src = v.getAttribute("data-src");
-    v.muted = true;
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});
-  }
-  if (still) {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     clips.forEach(function (v) {
-      v.src = v.getAttribute("data-src");
       v.controls = true;
     });
     return;
   }
-  if (!("IntersectionObserver" in window)) {
-    clips.forEach(start);
-    return;
+  // Resolves when the clip reaches the state, fails, or takes too long, so one slow clip never holds up the others.
+  function until(v, state, event, ms) {
+    return new Promise(function (done) {
+      if (v.readyState >= state || v.error) return done();
+      v.addEventListener(event, done, { once: true });
+      v.addEventListener("error", done, { once: true });
+      setTimeout(done, ms);
+    });
   }
-  var seen = new IntersectionObserver(
-    function (list) {
-      list.forEach(function (e) {
-        if (e.isIntersecting) start(e.target);
-        else if (e.target.src) e.target.pause();
+  function play(v) {
+    v.muted = true;
+    v.preload = "auto";
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+    return until(v, 4, "canplaythrough", 1500);
+  }
+  Promise.all(
+    clips.map(function (v) {
+      return until(v, 2, "loadeddata", 3000);
+    })
+  ).then(function () {
+    clips.reduce(function (before, v) {
+      return before.then(function () {
+        return play(v);
       });
-    },
-    { rootMargin: "250px 0px" }
-  );
-  clips.forEach(function (v) {
-    seen.observe(v);
+    }, Promise.resolve());
   });
 })();

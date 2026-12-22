@@ -34,12 +34,11 @@
             {% assign clip = entry.preview | prepend: '/assets/video/publication_preview/' | relative_url %}
             <video
               class="preview cover z-depth-1 rounded"
-              data-src="{{ clip }}"
-              poster="{{ clip | replace: '.mp4', '.jpg' }}"
+              src="{{ clip }}#t=0.001"
+              preload="metadata"
               muted
               loop
               playsinline
-              preload="none"
               disablepictureinpicture
               aria-label="{{ entry.title | strip_html }}: a short silent clip"
             ></video>
