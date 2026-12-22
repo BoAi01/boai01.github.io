@@ -111,6 +111,8 @@ tao:
 huang:
   - firstname: ["Zhiao", "Zhiao Huang"]
     url: https://sites.google.com/view/zhiao-huang
+  - firstname: ["Yixuan", "Yixuan Huang"]
+    url: https://yixuanhuang98.github.io/
 
 yuan:
   - firstname: ["Xiaodi", "Xiaodi Yuan"]
@@ -309,3 +311,23 @@ zhang:
 team:
   - firstname: ["Physical Intelligence", "Physical Intelligence Team"]
     url: https://www.pi.website/
+
+djapri:
+  - firstname: ["Darin", "Darin Djapri"]
+    url: https://darinanthony.github.io/
+
+casanova:
+  - firstname: ["Etienne", "Etienne Casanova"]
+    url: https://www.linkedin.com/in/etienne-casanova
+
+sun:
+  - firstname: ["Jiankai", "Jiankai Sun"]
+    url: https://web.stanford.edu/~jksun/
+
+majumdar:
+  - firstname: ["Anirudha", "Anirudha Majumdar"]
+    url: https://irom-lab.princeton.edu/majumdar/
+
+shah:
+  - firstname: ["Dhruv", "Dhruv Shah"]
+    url: https://dhruvshah.me/
